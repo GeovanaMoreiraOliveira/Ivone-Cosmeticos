@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Permite que o site se adapte a celulares, tablets e computadores -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ivone Cosméticos: catálogo digital de beleza, perfumaria e cuidados pessoais.">
+    <title>Produtos | Ivone Cosméticos</title>
+
+    <!-- Bootstrap 5 e Bootstrap Icons (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- CSS próprio (carregado depois do Bootstrap para personalizá-lo) -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-base="../">
+
+    <!-- ==================== CABEÇALHO / NAVBAR (Bootstrap) ==================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-ivone" aria-label="Menu principal">
+            <div class="container">
+                <a class="navbar-brand marca-nav" href="../index.html">
+                    <strong>Ivone</strong>
+                    <small>Cosméticos</small>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
+                        aria-expanded="false" aria-label="Abrir menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="menuPrincipal">
+                    <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="produtos.html" aria-current="page">Produtos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ==================== CABEÇALHO DA PÁGINA ==================== -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Catálogo de produtos</h1>
+                <p>Filtre por marca, busque pelo nome e consulte a disponibilidade pelo WhatsApp.</p>
+            </div>
+        </section>
+
+        <!-- ==================== CATÁLOGO ==================== -->
+        <section class="secao pt-5">
+            <div class="container">
+
+                <!-- Filtros e busca (JavaScript: js/script.js) -->
+                <div class="row g-3 align-items-end mb-4">
+                    <div class="col-lg-7">
+                        <div class="filtros d-flex flex-wrap gap-2" role="group" aria-label="Filtrar por marca">
+                            <button type="button" class="btn ativo" data-marca="Todos" aria-pressed="true">Todos</button>
+                            <button type="button" class="btn" data-marca="Natura" aria-pressed="false">Natura</button>
+                            <button type="button" class="btn" data-marca="O Boticário" aria-pressed="false">O Boticário</button>
+                            <button type="button" class="btn" data-marca="Avon" aria-pressed="false">Avon</button>
+                            <button type="button" class="btn" data-marca="Eudora" aria-pressed="false">Eudora</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <label for="busca" class="form-label small texto-suave mb-1">Buscar produto</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input type="search" id="busca" class="form-control" placeholder="Ex.: Kaiak, batom, shampoo">
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="visually-hidden">Lista de produtos</h2>
+                <p class="texto-suave small mb-4" aria-live="polite">Exibindo <strong id="contador">20 produtos</strong></p>
+
+                <div id="gradeProdutos" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4"></div>
+            </div>
+        </section>
+
+        <!-- ==================== CHAMADA PARA CONTATO ==================== -->
+        <section class="secao secao-escura text-center">
+            <div class="container">
+                <p class="titulo-pequeno">ENTRE EM CONTATO</p>
+                <h2>Encontrou o que procurava?</h2>
+                <p class="mb-4">Fale conosco pelo WhatsApp para consultar produtos e disponibilidade.</p>
+                <a href="https://wa.me/5562993803732?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos%20da%20Ivone%20Cosm%C3%A9ticos." class="btn btn-ivone me-2 mb-2" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-whatsapp"></i> Falar pelo WhatsApp
+                </a>
+                <a href="contato.html" class="btn btn-outline-light btn-largo mb-2">Enviar mensagem</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL DE DETALHES (Bootstrap modal) ==================== -->
+    <div class="modal fade" id="modalProduto" tabindex="-1" aria-labelledby="modalTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="modalTitulo">Produto</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-5"><img id="modalImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div>
+                        <div class="col-md-7">
+                            <p class="titulo-pequeno" id="modalMarca"></p>
+                            <p id="modalDesc" class="texto-suave"></p>
+                            <p class="preco" id="modalPreco"></p>
+                            <p class="small texto-suave mb-0">Preço de referência. Confirme a disponibilidade pelo WhatsApp.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-contorno" data-bs-dismiss="modal">Fechar</button>
+                    <a id="modalLink" href="#" class="btn btn-terracota" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-whatsapp"></i> Consultar produto
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer>
+        <div class="container">
+            <h3>Ivone Cosméticos</h3>
+            <p>Catálogo digital de produtos de beleza.</p>
+            <p>
+                <a href="../index.html">Início</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="contato.html">Contato</a>
+            </p>
+            <p>© <span class="ano-atual">2026</span> Ivone Cosméticos. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botão voltar ao topo (comportamento em js/efeitos.js) -->
+    <button type="button" id="btnTopo" aria-label="Voltar ao topo"><i class="bi bi-chevron-up"></i></button>
+
+    <!-- Bibliotecas: jQuery, Bootstrap (bundle com Popper) e plug-in jQuery Mask -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+
+    <!-- Scripts do projeto -->
+    <script src="../js/dados.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/efeitos.js"></script>
+</body>
+
+</html>

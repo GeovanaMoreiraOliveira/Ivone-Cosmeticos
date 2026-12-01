@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Permite que o site se adapte a celulares, tablets e computadores -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ivone Cosméticos: catálogo digital de beleza, perfumaria e cuidados pessoais.">
+    <title>Sobre | Ivone Cosméticos</title>
+
+    <!-- Bootstrap 5 e Bootstrap Icons (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- CSS próprio (carregado depois do Bootstrap para personalizá-lo) -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-base="../">
+
+    <!-- ==================== CABEÇALHO / NAVBAR (Bootstrap) ==================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-ivone" aria-label="Menu principal">
+            <div class="container">
+                <a class="navbar-brand marca-nav" href="../index.html">
+                    <strong>Ivone</strong>
+                    <small>Cosméticos</small>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
+                        aria-expanded="false" aria-label="Abrir menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="menuPrincipal">
+                    <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="sobre.html" aria-current="page">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page-header">
+            <div class="container">
+                <h1>Sobre a Ivone Cosméticos</h1>
+                <p>Beleza de um jeito simples e especial.</p>
+            </div>
+        </section>
+
+        <!-- ==================== QUEM SOMOS ==================== -->
+        <section class="secao">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <p class="titulo-pequeno">NOSSA HISTÓRIA</p>
+                        <h2>Um catálogo fácil de consultar</h2>
+                        <p class="texto-suave fs-5">A Ivone Cosméticos reúne produtos de beleza, perfumaria e cuidados pessoais em um catálogo digital simples e fácil de consultar.</p>
+                        <p class="texto-suave fs-5">Gostou de algum produto? Entre em contato pelo WhatsApp para consultar a disponibilidade.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== DIFERENCIAIS (grid Bootstrap) ==================== -->
+        <section class="secao pt-0">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-4"><div class="card-info text-center">
+                        <i class="bi bi-bag-heart" aria-hidden="true"></i>
+                        <h3 class="h5 mt-3">Marcas conhecidas</h3>
+                        <p class="texto-suave mb-0">Natura, O Boticário, Avon e Eudora em um só lugar.</p>
+                    </div></div>
+                    <div class="col-md-4"><div class="card-info text-center">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                        <h3 class="h5 mt-3">Atendimento pelo WhatsApp</h3>
+                        <p class="texto-suave mb-0">Consulte a disponibilidade direto com a Ivone.</p>
+                    </div></div>
+                    <div class="col-md-4"><div class="card-info text-center">
+                        <i class="bi bi-search-heart" aria-hidden="true"></i>
+                        <h3 class="h5 mt-3">Busca e filtros</h3>
+                        <p class="texto-suave mb-0">Encontre o produto pelo nome ou pela marca.</p>
+                    </div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PERGUNTAS FREQUENTES (Bootstrap accordion) ==================== -->
+        <section class="secao pt-0">
+            <div class="container largura-texto">
+                <h2 class="text-center mb-4">Perguntas frequentes</h2>
+                <div class="accordion" id="faq">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">Como funciona o catálogo?</button>
+                        </h3>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                            <div class="accordion-body texto-suave">Você navega pelos produtos, abre os detalhes e consulta a disponibilidade pelo WhatsApp com a mensagem já pronta.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">É possível comprar pelo site?</button>
+                        </h3>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                            <div class="accordion-body texto-suave">O site é um catálogo. O pedido e a confirmação de disponibilidade são feitos pelo WhatsApp.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Como procuro um produto específico?</button>
+                        </h3>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+                            <div class="accordion-body texto-suave">Na página de produtos, use o campo de busca ou os botões de marca para filtrar a lista.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CHAMADA PARA CONTATO ==================== -->
+        <section class="secao secao-escura text-center">
+            <div class="container">
+                <p class="titulo-pequeno">ENTRE EM CONTATO</p>
+                <h2>Encontrou o que procurava?</h2>
+                <p class="mb-4">Fale conosco pelo WhatsApp para consultar produtos e disponibilidade.</p>
+                <a href="https://wa.me/5562993803732?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos%20da%20Ivone%20Cosm%C3%A9ticos." class="btn btn-ivone me-2 mb-2" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-whatsapp"></i> Falar pelo WhatsApp
+                </a>
+                <a href="contato.html" class="btn btn-outline-light btn-largo mb-2">Enviar mensagem</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer>
+        <div class="container">
+            <h3>Ivone Cosméticos</h3>
+            <p>Catálogo digital de produtos de beleza.</p>
+            <p>
+                <a href="../index.html">Início</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="contato.html">Contato</a>
+            </p>
+            <p>© <span class="ano-atual">2026</span> Ivone Cosméticos. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botão voltar ao topo (comportamento em js/efeitos.js) -->
+    <button type="button" id="btnTopo" aria-label="Voltar ao topo"><i class="bi bi-chevron-up"></i></button>
+
+    <!-- Bibliotecas: jQuery, Bootstrap (bundle com Popper) e plug-in jQuery Mask -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+
+    <!-- Scripts do projeto -->
+    <script src="../js/dados.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/efeitos.js"></script>
+</body>
+
+</html>
